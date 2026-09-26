@@ -9,8 +9,11 @@ Retrieval-Augmented Generation (RAG) pipeline over a personal knowledge base.
 - `backend/` — FastAPI backend + LLM integration + RAG
 - `knowledge/` — Markdown knowledge base (see `knowledge/README.md`)
 
-## Status
+## How to run locally
 
-- Phase 1 — Knowledge base: ✅
-- Phase 2 — Chat UI: 🚧 in progress
-- Phase 3+ — Backend, LLM, RAG, memory, deploy: planned
+### Backend
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
