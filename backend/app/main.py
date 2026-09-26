@@ -1,10 +1,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.llm import ask_llm
 from app.schemas import ChatRequest, ChatResponse
-from app.reply import get_reply
 
-app = FastAPI(title="Ask Mastewal API", version="0.1.0")
+app = FastAPI(title="Ask Mastewal API", version="0.2.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -25,5 +25,5 @@ def health() -> dict[str, str]:
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest) -> ChatResponse:
-    reply = get_reply(request.message)
+    reply = ask_llm(request.message)
     return ChatResponse(reply=reply)
