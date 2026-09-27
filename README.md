@@ -20,7 +20,8 @@ Retrieval-Augmented Generation (RAG) pipeline over a personal knowledge base.
 - Phase 6 — PostgreSQL + pgvector ingestion: ✅
 - Phase 7 — RAG (retrieval + LLM grounding): ✅
 - Phase 8 — Conversation memory (in-memory, client-side history): ✅
-- Phase 9 — Polish and hardening: 🚧 next
+- Phase 10A — Cloud LLM (Groq): ✅
+- Phase 10B — Cloud embeddings (Gemini): 🚧 next
 
 ### Ollama (required for the backend)
 
