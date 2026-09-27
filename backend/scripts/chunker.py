@@ -1,9 +1,14 @@
 """
 Chunker for the Ask Mastewal knowledge base.
 
-Loads every .md file in knowledge/, splits each file by top-level sections
-(## heading), and further splits long sections into ~600-character chunks
-with overlap.
+Loads every .md file in knowledge/, splits each file by sections:
+  1. Level-2 headings (## ...)  →  top-level section
+  2. Level-3 headings (### ...)  →  subsection inside a section
+
+Long sections are further split into ~600-character chunks on word boundaries.
+
+Each chunk records its source file, its parent heading, and its subheading
+(if any), so downstream retrieval can reference the origin.
 """
 
 from __future__ import annotations
@@ -15,11 +20,10 @@ from pathlib import Path
 
 # --- Config ---------------------------------------------------------------
 
-CHUNK_SIZE = 600       # target characters per chunk
-CHUNK_OVERLAP = 50     # characters of overlap between adjacent chunks
-MIN_CHUNK_SIZE = 100   # discard tiny leftover fragments below this
+CHUNK_SIZE = 600
+CHUNK_OVERLAP = 50
+MIN_CHUNK_SIZE = 100
 
-# knowledge/ lives two levels above this script (scripts/ -> backend/ -> root)
 KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent.parent / "knowledge"
 
 
@@ -28,14 +32,25 @@ KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent.parent / "knowledge"
 @dataclass
 class Chunk:
     text: str
-    source: str        # e.g. "projects.md"
-    heading: str       # e.g. "Campus Gig"
+    source: str
+    heading: str            # level-2 heading, e.g. "Strong — Used Extensively..."
+    subheading: str | None  # level-3 heading, e.g. "JavaScript" (or None)
 
 
-# --- Chunking logic -------------------------------------------------------
+# --- Low-level splitting --------------------------------------------------
+
+def _find_break(text: str, target: int) -> int:
+    """Find the nearest whitespace boundary at or before `target`."""
+    if target >= len(text):
+        return len(text)
+    for i in range(target, max(target - 80, 0), -1):
+        if text[i].isspace():
+            return i
+    return target
+
 
 def split_long_text(text: str, size: int, overlap: int) -> list[str]:
-    """Split text into chunks of roughly `size` characters with `overlap`."""
+    """Split text into chunks of roughly `size` chars on word boundaries."""
     text = text.strip()
     if len(text) <= size:
         return [text]
@@ -43,45 +58,105 @@ def split_long_text(text: str, size: int, overlap: int) -> list[str]:
     chunks: list[str] = []
     start = 0
     while start < len(text):
-        end = start + size
+        end = _find_break(text, start + size)
         chunk = text[start:end].strip()
         if len(chunk) >= MIN_CHUNK_SIZE:
             chunks.append(chunk)
         if end >= len(text):
             break
-        start = end - overlap
+        next_start = max(end - overlap, start + 1)
+        while next_start < len(text) and not text[next_start - 1].isspace():
+            next_start += 1
+        start = next_start
     return chunks
 
 
-def chunk_markdown(path: Path) -> list[Chunk]:
-    """Split a markdown file into chunks by '## ' headings, then by size."""
-    raw = path.read_text(encoding="utf-8")
+# --- Markdown-aware splitting --------------------------------------------
 
-    # Split on level-2 headings, keeping the heading as part of each section
+def _split_h2(raw: str) -> list[tuple[str, str]]:
+    """
+    Split a markdown file into (heading, body) pairs at level-2 headings.
+
+    The intro (text before the first ##) is returned with heading = "(intro)".
+    """
     parts = re.split(r"(?m)^##\s+", raw)
+    result: list[tuple[str, str]] = []
 
-    chunks: list[Chunk] = []
-    for i, part in enumerate(parts):
+    # Intro (before first ##)
+    intro = parts[0].strip()
+    if intro:
+        result.append(("(intro)", intro))
+
+    for part in parts[1:]:
         part = part.strip()
         if not part:
             continue
-
-        # First line is the heading (except for part[0], which is the file header)
         lines = part.split("\n", 1)
-        heading = lines[0].strip() if i > 0 else "(intro)"
-        body = lines[1].strip() if i > 0 and len(lines) > 1 else part
+        heading = lines[0].strip()
+        body = lines[1].strip() if len(lines) > 1 else ""
+        result.append((heading, body))
 
-        # Re-prepend the heading so the chunk is self-contained
-        full_text = f"{heading}\n\n{body}" if i > 0 else body
+    return result
 
-        for sub in split_long_text(full_text, CHUNK_SIZE, CHUNK_OVERLAP):
-            chunks.append(
-                Chunk(
-                    text=sub,
-                    source=path.name,
-                    heading=heading,
+
+def _split_h3(body: str) -> list[tuple[str | None, str]]:
+    """
+    Split a section body into (subheading, text) pairs at level-3 headings.
+
+    If there are no level-3 headings, returns [(None, body)].
+    Text before the first ### is returned as (None, preamble).
+    """
+    if "### " not in body:
+        return [(None, body)]
+
+    parts = re.split(r"(?m)^###\s+", body)
+    result: list[tuple[str | None, str]] = []
+
+    # Preamble (before first ###)
+    preamble = parts[0].strip()
+    if len(preamble) >= MIN_CHUNK_SIZE:
+        result.append((None, preamble))
+
+    for part in parts[1:]:
+        part = part.strip()
+        if not part:
+            continue
+        lines = part.split("\n", 1)
+        subheading = lines[0].strip()
+        text = lines[1].strip() if len(lines) > 1 else ""
+        result.append((subheading, text))
+
+    return result
+
+
+# --- Main chunking --------------------------------------------------------
+
+def chunk_markdown(path: Path) -> list[Chunk]:
+    """Split a markdown file into Chunks respecting h2 + h3 structure."""
+    raw = path.read_text(encoding="utf-8")
+    chunks: list[Chunk] = []
+
+    for heading, body in _split_h2(raw):
+        # Skip the file intro — usually just the H1 title
+        if heading == "(intro)":
+            continue
+
+        for subheading, text in _split_h3(body):
+            if len(text) < MIN_CHUNK_SIZE:
+                continue
+
+            # Re-prepend the h2 heading so the chunk is self-contained
+            full_text = f"{heading}\n\n{text}"
+
+            for sub in split_long_text(full_text, CHUNK_SIZE, CHUNK_OVERLAP):
+                chunks.append(
+                    Chunk(
+                        text=sub,
+                        source=path.name,
+                        heading=heading,
+                        subheading=subheading,
+                    )
                 )
-            )
 
     return chunks
 
@@ -93,7 +168,6 @@ def load_all_chunks() -> list[Chunk]:
 
     all_chunks: list[Chunk] = []
     for md_file in sorted(KNOWLEDGE_DIR.glob("*.md")):
-        # Skip the README — it describes the folder, not Mastewal
         if md_file.name.lower() == "readme.md":
             continue
         all_chunks.extend(chunk_markdown(md_file))
@@ -106,8 +180,10 @@ if __name__ == "__main__":
     chunks = load_all_chunks()
     print(f"Loaded {len(chunks)} chunks from {KNOWLEDGE_DIR}")
     print()
-    for c in chunks[:5]:
-        print(f"--- {c.source} :: {c.heading} ({len(c.text)} chars) ---")
+    for c in chunks[:8]:
+        label = f"{c.source} :: {c.heading}"
+        if c.subheading:
+            label += f" > {c.subheading}"
+        print(f"--- {label} ({len(c.text)} chars) ---")
         print(c.text[:200] + ("..." if len(c.text) > 200 else ""))
         print()
-        
