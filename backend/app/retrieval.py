@@ -1,23 +1,20 @@
 """
 Retrieval for RAG.
 
-Embeds a user query and returns the top-K most relevant chunks from the
-`chunks` table in PostgreSQL, using pgvector's cosine distance operator.
+Embeds a user query (via the configured provider) and returns the top-K
+most relevant chunks from the `chunks` table in PostgreSQL.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from ollama import Client
-
 from app.db import get_connection
+from app.embeddings import embed_query
 
 
 # --- Config ---------------------------------------------------------------
 
-OLLAMA_HOST = "http://localhost:11434"
-EMBED_MODEL = "nomic-embed-text"
 TOP_K = 10
 
 
@@ -39,16 +36,9 @@ class RetrievedChunk:
 
 # --- Core -----------------------------------------------------------------
 
-_client = Client(host=OLLAMA_HOST)
-
-
-def _embed_query(text: str) -> list[float]:
-    return _client.embeddings(model=EMBED_MODEL, prompt=text)["embedding"]
-
-
 def retrieve(question: str, top_k: int = TOP_K) -> list[RetrievedChunk]:
     """Return the top_k most relevant chunks for a question."""
-    query_vec = _embed_query(question)
+    query_vec = embed_query(question)
 
     conn = get_connection()
     try:
@@ -84,12 +74,6 @@ def retrieve(question: str, top_k: int = TOP_K) -> list[RetrievedChunk]:
 
 
 def build_context(chunks: list[RetrievedChunk]) -> str:
-    """
-    Turn retrieved chunks into a single text block for the LLM prompt.
-
-    Each chunk is clearly labeled with its source so the LLM can reference
-    where the information came from.
-    """
     if not chunks:
         return "(no relevant information found)"
 
@@ -97,8 +81,7 @@ def build_context(chunks: list[RetrievedChunk]) -> str:
     for i, chunk in enumerate(chunks, start=1):
         parts.append(f"[{i}] {chunk.label()}\n{chunk.text.strip()}")
     return "\n\n---\n\n".join(parts)
-
-
+    
 # --- CLI ------------------------------------------------------------------
 
 if __name__ == "__main__":

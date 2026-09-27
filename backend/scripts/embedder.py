@@ -2,7 +2,7 @@
 Embedding pipeline for the Ask Mastewal knowledge base.
 
 - Loads chunks from chunker.py
-- Embeds each chunk via Ollama (nomic-embed-text)
+- Embeds each chunk via the configured provider (Gemini or Ollama)
 - Saves {chunk text, source, heading, subheading, embedding} to
   backend/data/embeddings.json
 """
@@ -16,15 +16,11 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from ollama import Client
-
+from app.embeddings import EMBED_PROVIDER, embed_text
 from scripts.chunker import Chunk, load_all_chunks
 
 
 # --- Config ---------------------------------------------------------------
-
-OLLAMA_HOST = "http://localhost:11434"
-EMBED_MODEL = "nomic-embed-text"
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 OUTPUT_FILE = DATA_DIR / "embeddings.json"
@@ -32,23 +28,11 @@ OUTPUT_FILE = DATA_DIR / "embeddings.json"
 
 # --- Embedding ------------------------------------------------------------
 
-_client = Client(host=OLLAMA_HOST)
-
-
-def embed_text(text: str) -> list[float]:
-    """Return the embedding vector for a piece of text."""
-    response = _client.embeddings(model=EMBED_MODEL, prompt=text)
-    return response["embedding"]
-
-
 def embed_all(chunks: list[Chunk]) -> list[dict]:
-    """Embed every chunk and return a list of records."""
     records: list[dict] = []
     total = len(chunks)
 
     for i, chunk in enumerate(chunks, start=1):
-        # Build a context-enriched version of the text for embedding.
-        # The original `text` field stays clean for the LLM.
         context_parts = [chunk.source, chunk.heading]
         if chunk.subheading:
             context_parts.append(chunk.subheading)
@@ -80,12 +64,13 @@ def embed_all(chunks: list[Chunk]) -> list[dict]:
 
     return records
 
+
 # --- CLI ------------------------------------------------------------------
 
 def main() -> None:
-    print(f"Loading chunks...")
+    print(f"Embedding provider: {EMBED_PROVIDER}")
     chunks = load_all_chunks()
-    print(f"Found {len(chunks)} chunks. Embedding with {EMBED_MODEL}...\n")
+    print(f"Found {len(chunks)} chunks. Embedding...\n")
 
     records = embed_all(chunks)
 
