@@ -32,14 +32,26 @@ export default function ChatContainer() {
     if (!trimmed || isTyping) return;
 
     const userMessage: Message = { role: "user", content: trimmed };
-    setMessages((prev) => [...prev, userMessage]);
+    const nextMessages = [...messages, userMessage];
+
+    setMessages(nextMessages);
     setIsTyping(true);
 
     try {
+      // Send the conversation so far (excluding the initial greeting)
+      // as history to the backend. Trim to the last 10 turns.
+      const history = nextMessages
+        .slice(1) // drop the initial assistant greeting
+        .slice(-10)
+        .map((m) => ({ role: m.role, content: m.content }));
+
       const res = await fetch(`${API_URL}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: trimmed }),
+        body: JSON.stringify({
+          message: trimmed,
+          history,
+        }),
       });
 
       if (!res.ok) {
