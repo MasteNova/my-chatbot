@@ -16,8 +16,9 @@ Retrieval-Augmented Generation (RAG) pipeline over a personal knowledge base.
 - Phase 2 — Chat UI: ✅
 - Phase 3 — FastAPI backend + frontend wiring: ✅
 - Phase 4 — Local LLM (Ollama + qwen2.5:1.5b): ✅
-- Phase 5 — Embeddings: 🚧 next
-- Phase 6+ — pgvector, RAG, memory, deploy: planned
+- Phase 5 — Embeddings: ✅
+- Phase 6 — PostgreSQL + pgvector ingestion: ✅
+- Phase 7 — RAG (retrieval + LLM): 🚧 next
 
 ### Ollama (required for the backend)
 

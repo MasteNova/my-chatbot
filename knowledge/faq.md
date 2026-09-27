@@ -42,9 +42,14 @@ the contact information below.
 
 ## How can I contact Mastewal?
 
-- **Email:** realmasmol@gmail.com
-- **Instagram:** realmasmol
+The best ways to reach Mastewal are email and Instagram.
 
+- **Email:** realmasmol@gmail.com
+- **Instagram:** realmasmol (https://instagram.com/realmasmol)
+
+Email is the most reliable way to reach him for professional inquiries,
+project work, or collaboration. Instagram is fine for casual contact and
+seeing what he's building.
 ---
 
 ## What does Mastewal do?

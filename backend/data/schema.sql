@@ -14,7 +14,6 @@ CREATE TABLE chunks (
     embedding   vector(768) NOT NULL
 );
 
-CREATE INDEX chunks_embedding_idx
-    ON chunks
-    USING ivfflat (embedding vector_cosine_ops)
-    WITH (lists = 10);
+-- Note: no ivfflat index at this scale.
+-- Sequential scan is exact and fast for ~100 rows.
+-- Add an ivfflat or hnsw index once the dataset reaches 10,000+ rows.
