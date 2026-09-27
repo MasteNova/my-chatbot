@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: ask-mastewal-api
+    env: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: EMBED_PROVIDER
+        value: jina
+      - key: JINA_EMBED_MODEL
+        value: jina-embeddings-v3
+      - key: JINA_EMBED_DIMENSIONS
+        value: "768"
+      - key: PYTHON_VERSION
+        value: "3.12.7"

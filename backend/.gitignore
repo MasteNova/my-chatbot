@@ -14,3 +14,9 @@ env/
 .vscode/
 .idea/
 data/embeddings.json
+
+
+.env
+.venv/
+__pycache__/
+data/embeddings.json
