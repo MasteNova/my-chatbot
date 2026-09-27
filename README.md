@@ -9,11 +9,19 @@ Retrieval-Augmented Generation (RAG) pipeline over a personal knowledge base.
 - `backend/` — FastAPI backend + LLM integration + RAG
 - `knowledge/` — Markdown knowledge base (see `knowledge/README.md`)
 
-## How to run locally
+## Status
+## Status
 
-### Backend
+- Phase 1 — Knowledge base: ✅
+- Phase 2 — Chat UI: ✅
+- Phase 3 — FastAPI backend + frontend wiring: ✅
+- Phase 4 — Local LLM (Ollama + qwen2.5:1.5b): ✅
+- Phase 5 — Embeddings: 🚧 next
+- Phase 6+ — pgvector, RAG, memory, deploy: planned
+
+### Ollama (required for the backend)
+
+Install Ollama and pull the model:
 
 ```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload
+ollama pull qwen2.5:1.5b

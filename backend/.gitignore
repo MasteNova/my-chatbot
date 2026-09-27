@@ -13,3 +13,4 @@ env/
 # IDE
 .vscode/
 .idea/
+data/embeddings.json
