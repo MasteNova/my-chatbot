@@ -6,8 +6,7 @@ import MessageList, { type Message } from "./MessageList";
 import SuggestedQuestions from "./SuggestedQuestions";
 import ChatInput from "./ChatInput";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 const INITIAL_MESSAGES: Message[] = [
   {
@@ -27,6 +26,11 @@ export default function ChatContainer() {
     if (el) el.scrollTop = el.scrollHeight;
   }, [messages, isTyping]);
 
+  function handleReset() {
+    if (isTyping) return;
+    setMessages(INITIAL_MESSAGES);
+  }
+
   async function sendMessage(text: string) {
     const trimmed = text.trim();
     if (!trimmed || isTyping) return;
@@ -38,10 +42,8 @@ export default function ChatContainer() {
     setIsTyping(true);
 
     try {
-      // Send the conversation so far (excluding the initial greeting)
-      // as history to the backend. Trim to the last 10 turns.
       const history = nextMessages
-        .slice(1) // drop the initial assistant greeting
+        .slice(1)
         .slice(-10)
         .map((m) => ({ role: m.role, content: m.content }));
 
@@ -71,7 +73,7 @@ export default function ChatContainer() {
         {
           role: "assistant",
           content:
-            "Sorry — I couldn't reach the server. Please try again in a moment.",
+            "Sorry — I couldn't reach the server. Make sure the backend is running and try again.",
         },
       ]);
     } finally {
@@ -81,7 +83,7 @@ export default function ChatContainer() {
 
   return (
     <div className="flex h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-      <ChatHeader />
+      <ChatHeader onReset={handleReset} />
       <div ref={scrollRef} className="flex flex-1 flex-col overflow-y-auto">
         <MessageList messages={messages} isTyping={isTyping} />
       </div>
