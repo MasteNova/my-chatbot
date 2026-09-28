@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import ChatHeader from "./ChatHeader";
 import MessageList, { type Message } from "./MessageList";
 import SuggestedQuestions from "./SuggestedQuestions";
@@ -12,23 +12,44 @@ const INITIAL_MESSAGES: Message[] = [
   {
     role: "assistant",
     content:
-      "Hi! I'm Mastewal's assistant. Ask me anything about his skills, projects, experience, or work.",
+      "SYSTEM ONLINE. I'm Mastewal's AI assistant. Ask me about his full-stack builds, architecture decisions, engineering stack, or experience.",
   },
 ];
 
 export default function ChatContainer() {
   const [messages, setMessages] = useState<Message[]>(INITIAL_MESSAGES);
   const [isTyping, setIsTyping] = useState(false);
+  const [latency, setLatency] = useState<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const [, startTransition] = useTransition();
 
+  // Smooth auto-scroll to latest message
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (el) {
+      el.scrollTo({
+        top: el.scrollHeight,
+        behavior: "smooth",
+      });
+    }
   }, [messages, isTyping]);
+
+  // Global keyboard shortcut: Cmd+K / Ctrl+K clears chat
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        handleReset();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isTyping]);
 
   function handleReset() {
     if (isTyping) return;
     setMessages(INITIAL_MESSAGES);
+    setLatency(null);
   }
 
   async function sendMessage(text: string) {
@@ -38,8 +59,12 @@ export default function ChatContainer() {
     const userMessage: Message = { role: "user", content: trimmed };
     const nextMessages = [...messages, userMessage];
 
-    setMessages(nextMessages);
-    setIsTyping(true);
+    startTransition(() => {
+      setMessages(nextMessages);
+      setIsTyping(true);
+    });
+
+    const startTime = performance.now();
 
     try {
       const history = nextMessages
@@ -61,6 +86,8 @@ export default function ChatContainer() {
       }
 
       const data: { reply: string } = await res.json();
+      const elapsed = Math.round(performance.now() - startTime);
+      setLatency(elapsed);
 
       setMessages((prev) => [
         ...prev,
@@ -73,7 +100,7 @@ export default function ChatContainer() {
         {
           role: "assistant",
           content:
-            "Sorry — I couldn't reach the server. Make sure the backend is running and try again.",
+            "⚠️ Connection terminated. Make sure the backend cluster is running on localhost:8000.",
         },
       ]);
     } finally {
@@ -82,13 +109,45 @@ export default function ChatContainer() {
   }
 
   return (
-    <div className="flex h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
-      <ChatHeader onReset={handleReset} />
-      <div ref={scrollRef} className="flex flex-1 flex-col overflow-y-auto">
+    <div className="relative flex h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border-2 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transition-all dark:border-white dark:bg-black dark:shadow-[8px_8px_0px_0px_rgba(255,255,255,1)]">
+      {/* ⚡ Scanline Overlay for subtle retro-modern vibe */}
+      <div className="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.03)_50%)] bg-[length:100%_4px] opacity-40 dark:bg-[linear-gradient(rgba(255,255,255,0)_50%,rgba(255,255,255,0.02)_50%)]" />
+
+      {/* 🤖 Header */}
+      <ChatHeader onReset={handleReset} activeModel="Mastewal 4.5 Core" />
+
+      {/* 💬 Conversation Stream */}
+      <div
+        ref={scrollRef}
+        className="relative z-10 flex flex-1 flex-col overflow-y-auto px-2 py-4 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-black dark:scrollbar-thumb-white sm:px-4"
+      >
         <MessageList messages={messages} isTyping={isTyping} />
       </div>
-      {messages.length <= 1 && <SuggestedQuestions onSelect={sendMessage} />}
-      <ChatInput onSend={sendMessage} disabled={isTyping} />
+
+      {/* 💡 Suggested Prompts (Only on welcome screen) */}
+      {messages.length <= 1 && (
+        <div className="relative z-10 border-t border-dashed border-black/10 px-4 py-2 dark:border-white/10">
+          <SuggestedQuestions onSelect={sendMessage} />
+        </div>
+      )}
+
+      {/* ⌨️ Bottom Bar: Input + Hardware Telemetry */}
+      <div className="relative z-10 flex flex-col border-t-2 border-black bg-zinc-50 dark:border-white dark:bg-zinc-950">
+        <ChatInput onSend={sendMessage} disabled={isTyping} />
+
+        {/* 📊 Telemetry Bar */}
+        <div className="flex items-center justify-between border-t border-black/10 px-4 py-1.5 text-[10px] font-mono tracking-wider uppercase text-zinc-500 dark:border-white/10 dark:text-zinc-400">
+          <div className="flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            <span>PORT 8000</span>
+            {latency && <span>• {latency}ms</span>}
+          </div>
+          <div className="flex items-center gap-3">
+            <span>{messages.length} msgs</span>
+            <span className="hidden sm:inline">Reset: ⌘K</span>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
