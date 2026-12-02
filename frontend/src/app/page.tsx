@@ -1,7 +1,3 @@
-import ChatHeader from "./components/ChatHeader";
-import MessageList from "./components/MessageList";
-import SuggestedQuestions from "./components/SuggestedQuestions";
-import ChatInput from "./components/ChatInput";
 import ChatContainer from "./components/ChatContainer";
 
 export default function Home() {

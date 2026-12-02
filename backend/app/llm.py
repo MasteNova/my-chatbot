@@ -11,6 +11,7 @@ Selected via the LLM_PROVIDER environment variable.
 from __future__ import annotations
 
 import os
+from collections.abc import Iterator
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -33,6 +34,7 @@ OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
 
 MAX_HISTORY = 10
+MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "700"))
 
 
 # --- System prompt --------------------------------------------------------
@@ -82,25 +84,79 @@ Mastewal works across the full stack:
 
 # --- Provider clients -----------------------------------------------------
 
-def _call_groq(messages: list[dict[str, str]]) -> str:
-    from groq import Groq
+_groq_client = None
+_ollama_client = None
 
-    client = Groq(api_key=GROQ_API_KEY)
+
+def _get_groq_client():
+    global _groq_client
+    if _groq_client is None:
+        if not GROQ_API_KEY:
+            raise RuntimeError("GROQ_API_KEY is not configured.")
+        from groq import Groq
+
+        _groq_client = Groq(api_key=GROQ_API_KEY, timeout=30.0)
+    return _groq_client
+
+
+def _get_ollama_client():
+    global _ollama_client
+    if _ollama_client is None:
+        from ollama import Client
+
+        _ollama_client = Client(host=OLLAMA_HOST)
+    return _ollama_client
+
+
+def _call_groq(messages: list[dict[str, str]]) -> str:
+    client = _get_groq_client()
     response = client.chat.completions.create(
         model=GROQ_MODEL,
         messages=messages,
         temperature=0.3,
-        max_tokens=400,
+        max_tokens=MAX_OUTPUT_TOKENS,
     )
-    return response.choices[0].message.content.strip()
+    content = response.choices[0].message.content
+    return (content or "").strip()
+
+
+def _stream_groq(messages: list[dict[str, str]]) -> Iterator[str]:
+    client = _get_groq_client()
+    stream = client.chat.completions.create(
+        model=GROQ_MODEL,
+        messages=messages,
+        temperature=0.3,
+        max_tokens=MAX_OUTPUT_TOKENS,
+        stream=True,
+    )
+    for chunk in stream:
+        delta = chunk.choices[0].delta.content if chunk.choices else None
+        if delta:
+            yield delta
 
 
 def _call_ollama(messages: list[dict[str, str]]) -> str:
-    from ollama import Client
-
-    client = Client(host=OLLAMA_HOST)
-    response = client.chat(model=OLLAMA_MODEL, messages=messages)
+    client = _get_ollama_client()
+    response = client.chat(
+        model=OLLAMA_MODEL,
+        messages=messages,
+        options={"num_predict": MAX_OUTPUT_TOKENS},
+    )
     return response["message"]["content"].strip()
+
+
+def _stream_ollama(messages: list[dict[str, str]]) -> Iterator[str]:
+    client = _get_ollama_client()
+    stream = client.chat(
+        model=OLLAMA_MODEL,
+        messages=messages,
+        options={"num_predict": MAX_OUTPUT_TOKENS},
+        stream=True,
+    )
+    for chunk in stream:
+        token = chunk.get("message", {}).get("content")
+        if token:
+            yield token
 
 
 def _call_llm(messages: list[dict[str, str]]) -> str:
@@ -111,18 +167,24 @@ def _call_llm(messages: list[dict[str, str]]) -> str:
 
 # --- Core -----------------------------------------------------------------
 
-def ask_llm(message: str, history: list[ChatMessage] | None = None) -> str:
-    """
-    Full RAG pipeline with optional conversation history:
-    1. Retrieve relevant chunks for the current message
-    2. Build a grounded user prompt
-    3. Combine with trimmed conversation history
-    4. Ask the configured LLM provider
-    """
-    history = history or []
-    trimmed_history = history[-MAX_HISTORY:]
+def _build_retrieval_query(message: str, history: list[ChatMessage]) -> str:
+    """Include the previous user turn when the current message is a short follow-up."""
+    if len(message.split()) <= 6:
+        prev_user = next(
+            (m.content for m in reversed(history) if m.role == "user"), None
+        )
+        if prev_user:
+            return f"{prev_user} {message}"
+    return message
 
-    chunks = retrieve(message)
+
+def _build_messages(
+    message: str, history: list[ChatMessage] | None = None
+) -> list[dict[str, str]]:
+    trimmed_history = (history or [])[-MAX_HISTORY:]
+    retrieval_query = _build_retrieval_query(message, trimmed_history)
+
+    chunks = retrieve(retrieval_query)
     context = build_context(chunks)
 
     user_prompt = f"""CONTEXT:
@@ -141,5 +203,21 @@ the CONTEXT, say you don't have that information about Mastewal.
     for msg in trimmed_history:
         messages.append({"role": msg.role, "content": msg.content})
     messages.append({"role": "user", "content": user_prompt})
+    return messages
 
+
+def ask_llm(message: str, history: list[ChatMessage] | None = None) -> str:
+    """Full RAG pipeline returning the complete response."""
+    messages = _build_messages(message, history)
     return _call_llm(messages)
+
+
+def stream_llm(
+    message: str, history: list[ChatMessage] | None = None
+) -> Iterator[str]:
+    """Full RAG pipeline yielding response tokens incrementally."""
+    messages = _build_messages(message, history)
+    if LLM_PROVIDER == "groq":
+        yield from _stream_groq(messages)
+    else:
+        yield from _stream_ollama(messages)

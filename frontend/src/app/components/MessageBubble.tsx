@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -14,11 +14,23 @@ interface MessageBubbleProps {
 export default function MessageBubble({ role, content }: MessageBubbleProps) {
   const isUser = role === "user";
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function handleCopy() {
-    navigator.clipboard.writeText(content);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard?.writeText(content);
+      setCopied(true);
+      if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard permission errors
+    }
   }
 
   /* 👤 USER MESSAGE: High-contrast Command Query */
@@ -97,8 +109,9 @@ export default function MessageBubble({ role, content }: MessageBubbleProps) {
             <ReactMarkdown
               remarkPlugins={[remarkGfm]}
               components={{
-                code({ inline, className, children, ...props }: any) {
-                  return inline ? (
+                code({ className, children, ...props }) {
+                  const isBlock = Boolean(className);
+                  return !isBlock ? (
                     <code
                       className="rounded border border-black/20 bg-zinc-100 px-1 py-0.5 font-mono text-[12px] font-semibold text-black dark:border-white/20 dark:bg-zinc-800 dark:text-white"
                       {...props}

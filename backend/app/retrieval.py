@@ -16,6 +16,7 @@ from app.embeddings import embed_query
 # --- Config ---------------------------------------------------------------
 
 TOP_K = 10
+MIN_SIMILARITY = 0.25
 
 
 # --- Data model -----------------------------------------------------------
@@ -36,8 +37,12 @@ class RetrievedChunk:
 
 # --- Core -----------------------------------------------------------------
 
-def retrieve(question: str, top_k: int = TOP_K) -> list[RetrievedChunk]:
-    """Return the top_k most relevant chunks for a question."""
+def retrieve(
+    question: str,
+    top_k: int = TOP_K,
+    min_similarity: float = MIN_SIMILARITY,
+) -> list[RetrievedChunk]:
+    """Return the top_k most relevant chunks above min_similarity."""
     query_vec = embed_query(question)
 
     conn = get_connection()
@@ -61,7 +66,7 @@ def retrieve(question: str, top_k: int = TOP_K) -> list[RetrievedChunk]:
     finally:
         conn.close()
 
-    return [
+    chunks = [
         RetrievedChunk(
             source=row[0],
             heading=row[1],
@@ -71,6 +76,7 @@ def retrieve(question: str, top_k: int = TOP_K) -> list[RetrievedChunk]:
         )
         for row in rows
     ]
+    return [c for c in chunks if c.similarity >= min_similarity]
 
 
 def build_context(chunks: list[RetrievedChunk]) -> str:

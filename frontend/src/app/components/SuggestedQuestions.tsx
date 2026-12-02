@@ -42,7 +42,7 @@ export default function SuggestedQuestions({
             </span>
 
             {/* Arrow Dispatch Cue */}
-            <span className="text-[11px] font-bold opacity-60 transition-transform group-hover:translate-x-0.5 opacity-100">
+            <span className="text-[11px] font-bold opacity-60 transition-all group-hover:translate-x-0.5 group-hover:opacity-100">
               ↳
             </span>
           </button>

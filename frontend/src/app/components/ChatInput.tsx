@@ -4,10 +4,17 @@ import { useEffect, useRef, useState } from "react";
 
 interface ChatInputProps {
   onSend: (text: string) => void;
+  onStop?: () => void;
   disabled?: boolean;
+  isGenerating?: boolean;
 }
 
-export default function ChatInput({ onSend, disabled }: ChatInputProps) {
+export default function ChatInput({
+  onSend,
+  onStop,
+  disabled,
+  isGenerating = false,
+}: ChatInputProps) {
   const [text, setText] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -64,28 +71,40 @@ export default function ChatInput({ onSend, disabled }: ChatInputProps) {
             className="max-h-[140px] min-h-[24px] flex-1 resize-none bg-transparent font-mono text-sm text-black outline-none placeholder:text-zinc-400 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:placeholder:text-zinc-600"
           />
 
-          {/* Mechanical Action Button */}
-          <button
-            type="button"
-            onClick={handleSend}
-            disabled={disabled || !hasContent}
-            aria-label="Execute prompt"
-            className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-black bg-black px-3 font-mono text-xs font-bold text-white shadow-none transition-all hover:bg-zinc-800 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:border-zinc-300 disabled:bg-zinc-200 disabled:text-zinc-400 dark:border-white dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:disabled:border-zinc-800 dark:disabled:bg-zinc-900 dark:disabled:text-zinc-600"
-          >
-            <span>SEND</span>
-            <svg
-              className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
+          {/* Mechanical Action Button: STOP while generating, SEND otherwise */}
+          {isGenerating && onStop ? (
+            <button
+              type="button"
+              onClick={onStop}
+              aria-label="Stop generation"
+              className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-red-600 bg-red-600 px-3 font-mono text-xs font-bold text-white shadow-none transition-all hover:bg-red-700 active:translate-x-0.5 active:translate-y-0.5 dark:border-red-500 dark:bg-red-500 dark:hover:bg-red-600"
             >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
+              <span className="h-2.5 w-2.5 rounded-xs bg-white" aria-hidden="true" />
+              <span>STOP</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleSend}
+              disabled={disabled || !hasContent}
+              aria-label="Execute prompt"
+              className="flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-black bg-black px-3 font-mono text-xs font-bold text-white shadow-none transition-all hover:bg-zinc-800 active:translate-x-0.5 active:translate-y-0.5 disabled:pointer-events-none disabled:border-zinc-300 disabled:bg-zinc-200 disabled:text-zinc-400 dark:border-white dark:bg-white dark:text-black dark:hover:bg-zinc-200 dark:disabled:border-zinc-800 dark:disabled:bg-zinc-900 dark:disabled:text-zinc-600"
+            >
+              <span>SEND</span>
+              <svg
+                className="h-3 w-3 transition-transform group-hover:translate-x-0.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          )}
         </div>
 
         {/* 🎛️ Bottom Sub-bar: Hotkeys + Character Count */}
