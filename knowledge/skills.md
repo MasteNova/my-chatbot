@@ -1,412 +1,317 @@
-# Mastewal — Skills
+# Technical Skills and Technology Reference
 
-Mastewal is a full-stack developer and AI application engineer with hands-on
-experience building web applications, mobile applications, APIs, databases, and
-AI-powered projects.
+This document has two purposes:
 
-Skills are grouped by current level of practical experience rather than simply
-listing technologies.
+1. Explain technologies and software engineering concepts in a general, reusable way.
+2. Record Mastewal's reported proficiency and practical experience separately.
+
+A technology description is general technical knowledge. A proficiency label is a claim about Mastewal and must not be applied to other people.
 
 ---
 
-## Strong — Used Extensively in Projects
+# Part A — General Technical Knowledge
+
+## 1. Programming languages
 
 ### JavaScript
-**Level:** Strong
+A programming language commonly used to build interactive websites, backend services, and mobile applications.
 
-JavaScript is one of Mastewal's primary programming languages. He has used it
-extensively for frontend, backend, and full-stack development.
-
-**Used for:**
+Common uses:
+- Browser-based interfaces
 - React applications
-- Next.js applications
-- Node.js backends
-- Express.js APIs
+- Backend development with Node.js
 - React Native applications
-- Interactive web applications
-- API integrations
-
----
-
-### React
-**Level:** Strong
-
-Mastewal has substantial hands-on experience building user interfaces and complete
-web applications with React.
-
-**Used for:**
-- E-commerce applications
-- Admin dashboards
-- Business websites
-- Productivity applications
-- Interactive interfaces
-
----
-
-### Node.js
-**Level:** Strong
-
-Mastewal has used Node.js to build backend applications and APIs for full-stack
-projects.
-
-**Used for:**
-- REST APIs
-- Business logic
-- Authentication
-- Database integration
-- E-commerce backends
-- Full-stack applications
-
----
-
-### Express.js
-**Level:** Strong
-
-Mastewal has used Express.js for building backend services and REST APIs.
-
-**Used for:**
-- API development
-- Authentication
-- Database operations
-- Business logic
-- Full-stack applications
-
----
-
-### MongoDB
-**Level:** Strong
-
-Mastewal has practical experience using MongoDB in full-stack applications.
-
-**Used for:**
-- E-commerce applications
-- Backend APIs
-- User and application data
-- Full-stack MERN projects
-
----
-
-### Git & GitHub
-**Level:** Strong
-
-Mastewal regularly uses Git and GitHub for source control, project development, and
-portfolio work.
-
-**Used for:**
-- Version control
-- Project repositories
-- Collaboration
-- Project documentation
-- Deployment workflows
-- Building a public development portfolio
-
----
-
-### REST APIs
-**Level:** Strong
-
-Mastewal has practical experience designing and consuming REST APIs for web and
-mobile applications.
-
-**Used for:**
-- Frontend/backend communication
-- Authentication
-- CRUD operations
-- E-commerce applications
-- Mobile applications
-- AI application backends
-
----
-
-### HTML & CSS
-**Level:** Strong
-
-Mastewal has extensive practical experience creating responsive websites and
-application interfaces.
-
-**Used for:**
-- Landing pages
-- Business websites
-- E-commerce interfaces
-- Responsive layouts
-- Admin panels
-- Web applications
-
----
-
-## Comfortable — Used in Projects and Continuing to Deepen
+- API integration
+- Asynchronous programming
 
 ### Python
-**Level:** Comfortable
+A general-purpose language used in backend development, automation, data processing, machine learning, and AI applications.
 
-Python is Mastewal's primary language for AI, machine learning, computer vision, and
-backend experimentation.
-
-**Used for:**
+Common uses:
+- Backend APIs
+- Data processing
 - Machine learning
 - Deep learning
-- LLM applications
-- RAG
 - Computer vision
-- FastAPI
-- AI experiments
-
----
-
-### Next.js
-**Level:** Comfortable
-
-Mastewal has used Next.js for modern full-stack web applications and
-production-oriented websites.
-
-**Used for:**
-- Full-stack web applications
-- Business websites
-- Server-side functionality
-- Modern React applications
-
----
-
-### FastAPI
-**Level:** Comfortable
-
-Mastewal has used FastAPI for Python-based backend services and AI application
-backends.
-
-**Used for:**
-- AI APIs
-- Backend services
-- Connecting AI functionality to applications
-- REST APIs
-
----
-
-### PostgreSQL
-**Level:** Comfortable
-
-Mastewal has practical experience working with PostgreSQL in application
-development.
-
-**Used for:**
-- Relational application data
-- Backend applications
-- Business software
-- Restaurant/POS development
-- AI application infrastructure
-
----
-
-### React Native
-**Level:** Comfortable
-
-Mastewal has built mobile applications using React Native and Expo.
-
-**Used for:**
-- Mobile application development
-- Productivity applications
-- Cross-platform application experiments
-
----
-
-### Docker
-**Level:** Comfortable
-
-Mastewal has practical experience using Docker to run and manage development
-services.
-
-**Used for:**
-- PostgreSQL
-- pgAdmin
-- Local development environments
-- Multi-service application setups
-
----
-
-### Tailwind CSS
-**Level:** Comfortable
-
-Mastewal uses Tailwind CSS for building modern and responsive interfaces.
-
-**Used for:**
-- Web applications
-- Landing pages
-- Dashboards
-- Responsive UI
-
----
-
-### Authentication
-**Level:** Comfortable
-
-Mastewal has implemented authentication functionality in full-stack applications.
-
-**Experience includes:**
-- JWT-based authentication
-- User authentication flows
-- Role-based access concepts
-- Protected API routes
-
----
-
-### Deployment
-**Level:** Comfortable
-
-Mastewal has experience deploying web applications and APIs using modern cloud
-platforms.
-
-**Platforms used include:**
-- Vercel
-- Render
-
-He also has experience configuring applications for production deployment and
-connecting frontend, backend, and database services.
-
----
-
-## AI / Machine Learning
-
-### Machine Learning
-**Level:** Comfortable
-
-Mastewal has studied and practiced the fundamentals of machine learning.
-
-**Knowledge includes:**
-- Data preparation
-- Model training
-- Model evaluation
-- Common machine learning concepts
-- Machine learning workflows
-
----
-
-### Deep Learning
-**Level:** Comfortable
-
-Mastewal has studied deep learning fundamentals and applied them in learning
-projects.
-
----
-
-### LLMs
-**Level:** Comfortable
-
-Mastewal has studied the fundamentals of large language models and is focused on
-building applications around existing LLMs rather than training foundation models
-from scratch.
-
-**Areas of interest include:**
 - LLM application development
-- Prompting
-- Embeddings
-- Retrieval-augmented generation
-- AI-powered products
-
----
-
-### Computer Vision
-**Level:** Comfortable
-
-Mastewal has practical experience experimenting with computer vision.
-
-**Used for:**
-- Hand tracking
-- Face detection/tracking
-- Object detection
-- Camera-based interaction
-- Human-computer interaction experiments
-
-One example is the Mini Jarvis Vision System.
-
----
-
-### RAG
-**Level:** Learning / Actively Developing
-
-Mastewal is currently deepening his knowledge of Retrieval-Augmented Generation.
-
-**Current areas include:**
-- Document retrieval
-- Embeddings
-- Vector search
-- Knowledge bases
-- Connecting retrieved information to LLM responses
-
----
-
-### Embeddings
-**Level:** Learning / Actively Developing
-
-Mastewal is learning how embeddings represent information for semantic retrieval
-and RAG systems.
-
-He plans to work with local embedding models such as `nomic-embed-text`.
-
----
-
-### Vector Databases
-**Level:** Learning / Actively Developing
-
-Mastewal is learning vector search and vector database concepts as part of his RAG
-development.
-
-He is particularly interested in PostgreSQL with pgvector for practical AI
-applications.
-
----
-
-## Learning / Actively Developing
+- Automation
 
 ### TypeScript
-**Level:** Learning / Actively Developing
+A typed superset of JavaScript that adds static type checking and other development features.
 
-Mastewal has used TypeScript in some projects — including the Restaurant POS — and
-is continuing to improve his TypeScript skills.
+Common uses:
+- Large JavaScript applications
+- React and Next.js projects
+- Backend services
+- Maintainable application code
 
----
+## 2. Frontend technologies
+
+### HTML
+The markup language used to structure content on web pages.
+
+### CSS
+The stylesheet language used to control layout, colors, typography, spacing, responsiveness, and visual presentation.
+
+### React
+A JavaScript library for building component-based user interfaces.
+
+Core concepts:
+- Components
+- Props
+- State
+- Hooks
+- Context
+- Component composition
+- Rendering
+
+### Next.js
+A React framework that provides routing and additional capabilities for building web applications.
+
+### Tailwind CSS
+A utility-first CSS framework that provides classes for styling interfaces directly in markup.
+
+## 3. Backend technologies
+
+### Node.js
+A JavaScript runtime that allows JavaScript to run outside the browser, including on servers.
+
+### Express.js
+A web framework for Node.js used to create routes, middleware, and HTTP APIs.
+
+### FastAPI
+A Python web framework for building APIs with request validation, type hints, and automatic API documentation.
+
+### REST APIs
+An approach to designing network services around resources and standard HTTP methods.
+
+Common HTTP methods:
+- `GET` — retrieve information
+- `POST` — create or submit information
+- `PUT` — replace a resource
+- `PATCH` — partially update a resource
+- `DELETE` — remove a resource
+
+## 4. Databases
+
+### MongoDB
+A document-oriented NoSQL database that stores records as BSON documents.
+
+### PostgreSQL
+An open-source relational database management system supporting SQL, transactions, constraints, indexes, and advanced data types.
+
+### SQL
+A language used to define, query, and manipulate data in relational databases.
+
+### pgvector
+A PostgreSQL extension that supports storing vectors and performing similarity search.
+
+## 5. Mobile development
+
+### React Native
+A framework for creating native mobile application interfaces using React and JavaScript.
+
+### Expo
+A platform and toolchain that simplifies React Native development and application workflows.
+
+## 6. AI and machine learning
+
+### Artificial Intelligence
+A broad field concerned with building systems that perform tasks associated with intelligent behavior.
+
+### Machine Learning
+A field of AI in which models learn patterns from data.
+
+Common categories:
+- Supervised learning
+- Unsupervised learning
+- Reinforcement learning
+
+Common tasks:
+- Classification
+- Regression
+- Clustering
+- Prediction
+
+### Deep Learning
+A subfield of machine learning that uses multi-layer neural networks.
+
+### Transformers
+A neural network architecture based on attention mechanisms. Transformers are central to many modern language models.
+
+### Large Language Models
+Models trained on large datasets that can process and generate language and perform related tasks.
+
+Common applications:
+- Chatbots
+- Summarization
+- Question answering
+- Text generation
+- Information extraction
+- Code assistance
+
+### Prompt Engineering
+Designing and refining model instructions and context to guide outputs.
+
+### Embeddings
+Numerical vectors representing information such as text. They can be used to compare semantic similarity.
+
+### Retrieval-Augmented Generation
+An application architecture that retrieves relevant external information and supplies it to a language model as context.
+
+Typical RAG pipeline:
+1. Collect source documents.
+2. Extract and clean text.
+3. Split text into chunks.
+4. Generate embeddings.
+5. Store vectors and metadata.
+6. Retrieve relevant chunks for a query.
+7. Construct a prompt with retrieved context.
+8. Generate an answer.
+9. Evaluate relevance and correctness.
+
+### Vector search
+Search that compares vector representations using a similarity or distance measure.
+
+### AI agents
+Systems that use language models and tools to carry out multi-step tasks. Agent systems may use planning, tool calls, memory, and evaluation.
+
+### Computer vision
+A field of AI concerned with extracting information from images and video.
+
+Common tasks:
+- Image classification
+- Object detection
+- Face detection
+- Hand tracking
+- Image segmentation
+- Video analysis
+
+## 7. Development tools
+
+### Git
+A distributed version control system used to track changes in source code.
+
+### GitHub
+A platform for hosting Git repositories and supporting collaboration, issue tracking, and code review.
+
+### Docker
+A platform for packaging and running applications in containers.
 
 ### Linux
-**Level:** Learning
+A family of operating systems widely used in servers, development environments, and infrastructure.
 
-Mastewal understands Linux fundamentals but considers Linux administration and
-command-line workflows an area for continued improvement.
+### Deployment
+The process of making an application available in a target environment.
+
+Examples of hosting platforms include Vercel and Render.
+
+## 8. Software engineering concepts
+
+### Object-Oriented Programming
+A programming paradigm organized around objects and classes. Common concepts include encapsulation, inheritance, abstraction, and polymorphism.
+
+### Data Structures and Algorithms
+Methods for organizing data and solving computational problems.
+
+### Authentication
+The process of verifying a user's identity.
+
+### Authorization
+The process of determining what an authenticated user is allowed to access or do.
+
+### JWT
+JSON Web Token, a compact token format often used to transmit claims between systems.
+
+### Software testing
+The process of checking whether software behaves as expected.
+
+### System design
+The process of defining a software system's architecture, components, data flow, and interactions.
 
 ---
 
-### System Design
-**Level:** Learning
+# Part B — Mastewal's Reported Skills
 
-Mastewal is developing his understanding of system architecture, scalability,
-service design, and production-level application architecture.
+The levels below describe reported experience, not formal certification or an independent assessment.
 
----
+## Strong practical experience
 
-### AI Agents
-**Level:** Learning / Exploring
+The following technologies have been identified as areas of substantial hands-on use:
 
-Mastewal is interested in AI agents and agent-based application architectures.
+- **JavaScript:** Used across frontend, backend, and mobile development.
+- **React:** Used to build interfaces and web applications.
+- **Node.js:** Used for backend application development.
+- **Express.js:** Used to build backend services and REST APIs.
+- **MongoDB:** Used in full-stack and e-commerce application work.
+- **Git and GitHub:** Used for source control and project repositories.
+- **REST APIs:** Practical experience designing and consuming APIs.
+- **HTML and CSS:** Used to build websites and application interfaces.
 
-This is an area of exploration rather than a claim of extensive production
-experience.
+## Comfortable / practical working knowledge
 
----
+The following technologies have been used in projects or practical experimentation, with further development ongoing:
 
-## Development Approach
+- **Python:** Used for backend and AI-related work.
+- **Next.js:** Used for modern React-based web applications.
+- **FastAPI:** Used for Python backend and AI API work.
+- **PostgreSQL:** Used or explored in application development, including database-backed projects.
+- **React Native:** Used for mobile application development.
+- **Docker:** Used for local development services and environments.
+- **Tailwind CSS:** Used for responsive user interfaces.
+- **Authentication:** Experience implementing JWT-based flows and protected routes.
+- **Deployment:** Experience with platforms including Vercel and Render.
+- **Machine learning:** Studied and practiced foundational workflows.
+- **Deep learning:** Studied fundamentals and explored learning projects.
+- **LLMs:** Studied and experimented with language-model applications.
+- **Computer vision:** Experimented with camera-based interaction, hand tracking, and related tasks.
 
-Mastewal prefers learning through building real applications rather than studying
-technologies only in isolation.
+## Learning and actively developing
 
-His development experience spans:
+These are growth areas and must not be represented as extensive production experience:
 
-- Frontend development
-- Backend development
-- Database design
-- API development
-- Authentication
-- Deployment
-- Mobile development
-- AI application development
-- Computer vision
-- RAG and LLM applications
+- **RAG:** Developing knowledge of retrieval pipelines and knowledge-grounded generation.
+- **Embeddings:** Learning semantic vector representations and retrieval.
+- **Vector databases:** Exploring vector search, particularly PostgreSQL with pgvector.
+- **TypeScript:** Improving practical use in application development.
+- **Linux:** Developing command-line and system administration skills.
+- **System design:** Learning application architecture and scalability concepts.
+- **Software testing:** An area for continued improvement.
+- **Data structures and algorithms:** An area for continued practice.
+- **AI agents:** Exploring tool use and agent-based application architectures.
 
-His current direction is increasingly focused on combining full-stack engineering
-with AI to build useful software products.
+## Proficiency interpretation
+
+Use these labels consistently:
+
+- **Beginner:** Understands basic concepts and can complete simple tasks with guidance.
+- **Intermediate:** Can implement common features independently.
+- **Advanced:** Can solve complex problems and make sound implementation decisions in the area.
+- **Expert:** Has deep, extensive experience and can lead complex work in the area.
+- **Learning / Developing:** Actively acquiring knowledge and practical experience.
+
+Do not automatically upgrade a skill level because a technology appears in a project plan or learning roadmap.
+
+## Important distinctions
+
+- React is a library; Next.js is a framework built around React.
+- Node.js is a runtime; Express.js is a framework.
+- FastAPI is a Python web framework.
+- MongoDB is a NoSQL database; PostgreSQL is a relational database.
+- SQL is a query language, not a database.
+- Git is version control; GitHub hosts repositories and collaboration workflows.
+- Machine learning is a subfield of AI; deep learning is a subfield of machine learning.
+- RAG is an application architecture, not an LLM.
+- Embeddings are vector representations, not databases.
+- pgvector is a PostgreSQL extension, not a standalone database.
+- Docker is a containerization platform, not a programming language.
+
+## Accuracy rules
+
+When answering questions about Mastewal's skills:
+1. Use Part B for claims about his experience.
+2. Use Part A for general explanations of technologies.
+3. State when a skill is still developing.
+4. Do not claim expert status without evidence.
+5. Do not infer production experience from tutorials, experiments, or planned projects.
+6. If a specific tool or technology is not listed, say that the knowledge base does not currently confirm his experience with it.

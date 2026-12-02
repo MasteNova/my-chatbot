@@ -1,50 +1,42 @@
-# Knowledge Base — Ask Mastewal
+# Chatbot Knowledge Base
 
-This folder contains the public information that the **Ask Mastewal** chatbot is
-allowed to use when answering questions about Mastewal Molachew.
+This directory contains structured knowledge for an AI assistant that can answer questions about Mastewal, his background, skills, projects, goals, and the services he may offer.
 
-It is both a real project artifact and a learning project: the chatbot uses this
-knowledge base as the input to a Retrieval-Augmented Generation (RAG) pipeline.
+## Files
 
----
+| File | Purpose |
+|---|---|
+| `about.md` | Personal and professional introduction |
+| `education.md` | Formal education and independent learning |
+| `faq.md` | Common questions and grounded answers |
+| `goals.md` | Career direction, learning priorities, and long-term ambitions |
+| `projects.md` | Completed, experimental, active, and planned projects |
+| `services.md` | Development services that align with demonstrated skills |
+| `skills.md` | General technical reference and Mastewal's current proficiency |
 
-## What this knowledge base is
+## Important knowledge-base rules
 
-A small, hand-written collection of Markdown files describing Mastewal's
-background, skills, projects, education, services, goals, and answers to common
-questions.
+1. **Do not invent facts.** If a detail is not present in these files, say that the information is not currently available.
+2. **Separate personal facts from general technical knowledge.** `skills.md` contains both a general technology reference and a clearly separated profile-specific skills section.
+3. **Respect project status.** A completed project, an experiment, a project in progress, and an idea are not interchangeable.
+4. **Do not turn learning into professional expertise.** A technology being studied does not mean it has been used in production.
+5. **Do not invent clients, employment history, certifications, awards, revenue, user counts, or project outcomes.**
+6. **Use cautious wording.** Prefer “has built,” “has experimented with,” “is developing,” or “plans to build” according to the evidence in the project notes.
+7. **If asked for current availability, pricing, timelines, or service commitments, do not guess.** Ask Mastewal or state that the information is not specified.
+8. **Do not expose private information.** Only share information that is appropriate for the chatbot's intended audience.
 
-It is intentionally:
+## Suggested retrieval behavior
 
-- **Public** — nothing private or sensitive belongs here.
-- **Factual** — files describe; they do not sell.
-- **Accurate** — completed work is marked as completed; in-progress and learning
-  areas are marked as such.
-- **Complete enough to answer real questions**, but small enough to read by hand.
+- Questions about identity or professional background → `about.md`
+- Questions about education or learning history → `education.md`
+- Questions about skills or technology definitions → `skills.md`
+- Questions about a specific project → `projects.md`
+- Questions about career plans → `goals.md`
+- Questions about services → `services.md`
+- General repeated questions → `faq.md`
 
----
+## Updating this knowledge base
 
-## What Ask Mastewal is
+Update the relevant file whenever a project changes status, a new skill is demonstrated, education information changes, or a service becomes available. Include an update date when maintaining version history.
 
-**Ask Mastewal** is an AI-powered portfolio assistant.
-
-A visitor opens Mastewal's portfolio, sees a chat interface, and can ask anything
-about him — his skills, projects, experience, education, services, and goals. The
-chatbot answers using only the information in this folder.
-
-If the answer is not in this folder, the chatbot says so instead of guessing.
-
----
-
-## File structure
-
-```text
-knowledge/
-├── README.md       ← you are here
-├── about.md        ← who Mastewal is
-├── skills.md       ← technologies and skill areas, grouped by level
-├── projects.md     ← projects built or in progress, with status
-├── education.md    ← formal education, self-directed learning, languages
-├── services.md     ← what Mastewal can be hired to help with
-├── goals.md        ← short-term and long-term goals
-└── faq.md          ← short answers to common questions (includes contact info)
+**Accuracy principle:** This knowledge base is a reference, not permission to make assumptions. When evidence is missing or ambiguous, the chatbot must say so.

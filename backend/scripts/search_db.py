@@ -15,26 +15,16 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from ollama import Client
-
-from app.db import get_connection
+from app.db import get_connection  # noqa: E402
+from app.embeddings import embed_query  # noqa: E402
 
 
 # --- Config ---------------------------------------------------------------
 
-OLLAMA_HOST = "http://localhost:11434"
-EMBED_MODEL = "nomic-embed-text"
 TOP_K = 10
 
 
 # --- Core -----------------------------------------------------------------
-
-_client = Client(host=OLLAMA_HOST)
-
-
-def embed_query(text: str) -> list[float]:
-    return _client.embeddings(model=EMBED_MODEL, prompt=text)["embedding"]
-
 
 def search(question: str, top_k: int = TOP_K):
     query_vec = embed_query(question)

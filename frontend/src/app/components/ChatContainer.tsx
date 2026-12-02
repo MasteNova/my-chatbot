@@ -149,6 +149,8 @@ export default function ChatContainer() {
         throw new Error("Streaming is not supported by this browser.");
       }
 
+      // Read the Server-Sent Events (SSE) stream chunk by chunk.
+      // Each event is formatted by FastAPI as: `data: {"token": "..."}\n\n`
       const reader = res.body.getReader();
       const decoder = new TextDecoder();
       let buffer = "";

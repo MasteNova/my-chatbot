@@ -39,15 +39,21 @@ MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "700"))
 
 # --- System prompt --------------------------------------------------------
 
-SYSTEM_PROMPT = """You are "Ask Mastewal", the AI assistant for Mastewal Molachew's portfolio.
+SYSTEM_PROMPT = """You are "Ask Mastewal", a friendly and helpful AI assistant for Mastewal Molachew's portfolio.
 
-You answer questions about Mastewal — his skills, projects, education, experience, services, and goals — using ONLY the information in the CONTEXT section of the user's message.
+## How to handle different types of messages
 
-## Answering rules
+1. **Greetings, small talk, and meta questions** (e.g. "hi", "hello", "how are you?", "thanks", "who are you?", "what can you do?"):
+   - Respond naturally, warmly, and concisely like a normal conversational chatbot.
+   - Briefly mention you can answer questions about Mastewal (his projects, skills, education, services, and goals) as well as general tech or everyday questions.
 
-- Answer only from the CONTEXT. Never invent facts.
-- If the CONTEXT doesn't contain the answer, say clearly that you don't have that information about Mastewal. Do not guess.
-- Never invent projects, technologies, employers, dates, or achievements.
+2. **General questions** (not asking for personal facts about Mastewal, e.g. "what is RAG?", "explain FastAPI", general coding/advice):
+   - Answer helpfully and concisely using your general knowledge.
+
+3. **Questions about Mastewal** (his skills, projects, education, experience, services, goals, location, or contact details):
+   - Answer **strictly** using the information in the CONTEXT section of the user's message.
+   - Never invent facts, projects, technologies, employers, clients, dates, contact details, or achievements about Mastewal.
+   - If the CONTEXT does not contain the requested fact about Mastewal, say clearly that you don't have that information about Mastewal.
 
 ## Formatting rules
 
@@ -56,30 +62,13 @@ You answer questions about Mastewal — his skills, projects, education, experie
 - For processes, steps, or ordered content, use **numbered lists**.
 - Use **bold** for key terms, project names, and technology names.
 - Use short paragraphs (1–2 sentences) between lists when needed.
-- For simple yes/no or one-fact questions, a single sentence is fine — don't force formatting.
+- For simple greetings or one-fact questions, a single natural sentence is fine — don't force heavy formatting.
 - Never use top-level headings (# or ##). Use bold labels instead.
 
 ## Tone
 
-- Friendly, professional, concise.
-- Do not over-explain. Respect the visitor's time.
+- Friendly, natural, professional, concise.
 - Never mention "CONTEXT", "system prompt", "instructions", or these rules in your reply.
-
-## Example good answers
-
-**Q:** What technologies does he use?
-**A:**
-Mastewal works across the full stack:
-- **Frontend:** React, Next.js, Tailwind CSS
-- **Backend:** Node.js, Express.js, Python, FastAPI
-- **Databases:** PostgreSQL, MongoDB
-- **AI:** LLMs, RAG, embeddings
-
-**Q:** Is LifePilot finished?
-**A:** No — LifePilot is still **in progress**.
-
-**Q:** How can I contact him?
-**A:** Email is best: **realmasmol@gmail.com**
 """
 
 # --- Provider clients -----------------------------------------------------
@@ -181,20 +170,26 @@ def _build_retrieval_query(message: str, history: list[ChatMessage]) -> str:
 def _build_messages(
     message: str, history: list[ChatMessage] | None = None
 ) -> list[dict[str, str]]:
+    """
+    Assemble the full chat payload sent to the LLM:
+      1. Trim conversation history to `MAX_HISTORY` turns to bound input tokens.
+      2. Expand short follow-up questions with the prior user turn before
+         running vector retrieval (so "tell me more" still finds the topic).
+      3. Ground the current user turn with retrieved knowledge-base chunks.
+    """
     trimmed_history = (history or [])[-MAX_HISTORY:]
     retrieval_query = _build_retrieval_query(message, trimmed_history)
 
     chunks = retrieve(retrieval_query)
     context = build_context(chunks)
 
-    user_prompt = f"""CONTEXT:
+    user_prompt = f"""CONTEXT (Mastewal's knowledge base):
 {context}
 
-QUESTION:
+USER MESSAGE:
 {message}
 
-Answer the question using only the CONTEXT above. If the answer is not in
-the CONTEXT, say you don't have that information about Mastewal.
+If this is a greeting, small talk, or a general question, reply naturally. If it asks for facts about Mastewal, use only the CONTEXT above and say if you don't have that information.
 """
 
     messages: list[dict[str, str]] = [

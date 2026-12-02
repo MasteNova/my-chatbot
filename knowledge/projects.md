@@ -1,277 +1,227 @@
-# Mastewal — Projects
+# Projects and Development Work
 
-This file contains projects Mastewal has built or is actively developing.
+## How project status is described
 
-Project status describes the development state of the project and does not
-necessarily mean the project is a commercial product.
+Projects are grouped by the strongest status supported by the available information:
 
----
+- **Built / completed:** A working implementation has been reported.
+- **Experiment / prototype:** A technical demonstration or early implementation has been explored.
+- **In progress:** Development is ongoing.
+- **Planned:** Requirements or an implementation plan exist, but completion is not established.
 
-## Campus Gig
-
-**Status:** Completed
-
-**What it is:**
-Campus Gig is a marketplace-style software project designed around connecting
-students and opportunities through a digital platform.
-
-**What I built:**
-- Full-stack web application functionality
-- User-facing interfaces
-- Backend functionality
-- Database-backed application features
-- Marketplace-related functionality
-- AI-related features such as an AI chatbot and spam-checking concepts
-
-**Tech used:**
-JavaScript, React, Node.js, Express.js, MongoDB, Socket.IO, Google Authentication,
-REST APIs, AI/LLM technologies
-
-**Notes:**
-The project combines conventional full-stack development with AI features,
-reflecting Mastewal's interest in building practical AI-powered products rather
-than AI as an isolated experiment.
+A planned feature is not a completed feature. The chatbot must preserve these distinctions.
 
 ---
 
-## E-commerce Projects
+## 1. E-commerce websites
 
-**Status:** Completed
+**Status:** Built projects
 
-**What it is:**
-Mastewal has built multiple e-commerce websites and an e-commerce mobile
-application as part of his full-stack development work.
+Mastewal has built two e-commerce websites.
 
-**What I built:**
-- Product listing interfaces
-- Product detail pages
-- Shopping functionality
-- Backend APIs
-- Database integration
-- Administrative functionality
-- Responsive web interfaces
-- E-commerce application functionality
+The available information establishes practical experience with e-commerce web development. It does not document the exact feature list, business owners, URLs, customer numbers, revenue, or whether the sites remain online.
 
-**Tech used:**
-JavaScript, React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, REST APIs
+Relevant development areas may include frontend interfaces, product presentation, application workflows, and backend integration, but specific implementation details should not be assumed unless documented separately.
 
-**Notes:**
-Mastewal has built multiple e-commerce projects rather than only following a single
-tutorial project. These projects helped develop his understanding of real-world
-CRUD operations, authentication, product data, APIs, and full-stack architecture.
+## 2. E-commerce application
 
----
+**Status:** Built project
 
-## Kikis Store
+Mastewal has also built an e-commerce application.
 
-**Status:** Completed
+The exact platform, architecture, payment integrations, production status, and feature set are not specified in the current knowledge base.
 
-**What it is:**
-Kikis Store is an e-commerce/business-oriented software project built as a
-practical full-stack application.
+## 3. Hotel productivity mobile application
 
-**What I built:**
-- Store interface
-- Product-related functionality
-- Backend functionality
-- Database integration
-- E-commerce workflows
-- Administrative functionality
+**Status:** Built project
 
-**Tech used:**
-JavaScript, React, Node.js, Express.js, MongoDB, REST APIs
+A productivity application for hotel-related workflows was built using React Native.
 
-**Notes:**
-The project provided practical experience with building software around a real
-business-style use case rather than creating only a static website.
+This demonstrates experience with cross-platform mobile application development. Detailed information about its users, screens, backend, deployment, and production use is not currently documented.
 
----
+## 4. Landing pages and admin interfaces
 
-## Hotel System
+**Status:** Built projects
 
-**Status:** Completed
+Mastewal has built landing pages and administrative interfaces.
 
-**What it is:**
-A hotel-related software application designed to support hotel operations and
-management workflows.
+These projects are part of his practical frontend and web application experience. Specific client names, commercial outcomes, and individual project URLs are not documented here.
 
-**What I built:**
-- Hotel application interfaces
-- Backend functionality
-- Database-backed features
-- Administrative functionality
-- Business workflow functionality
-- Mobile/application experimentation related to hotel productivity
+## 5. Mini Jarvis Vision System
 
-**Tech used:**
-JavaScript, React, React Native, Node.js, Express.js, databases, REST APIs
+**Status:** Computer-vision experiment / prototype
 
-**Notes:**
-The project helped Mastewal explore how software can be designed around the
-operational needs of a real business.
+A camera-based hand-control experiment, described as a Mini Jarvis Vision System, is among Mastewal's computer-vision projects.
 
----
+The experiment involves camera-based interaction and hand tracking. The broader goal is human-computer interaction through visual input.
 
-## LifePilot
+Do not claim that it is a complete commercial product or a production-ready computer-control system.
 
-**Status:** In Progress
+## 6. My Chatbot
 
-**What it is:**
-LifePilot is an Android-first productivity and habit/task tracking application
-designed to help users organize activities and personal goals.
+**Status:** In progress, based on the latest recorded project notes
 
-**What I built:**
-- Mobile application interface
-- Task/productivity functionality
-- Habit-tracking concepts
-- Application navigation
-- User-focused mobile workflows
+A local AI chatbot project designed to combine a web interface, backend API, language model, and knowledge retrieval infrastructure.
 
-**Tech used:**
-React Native, Expo, JavaScript
+Recorded architecture and technologies:
+- React frontend
+- FastAPI backend
+- Ollama for local language-model inference
+- Qwen 2.5 local model experiments
+- `nomic-embed-text` embedding model
+- PostgreSQL and planned pgvector integration
+- A chat endpoint at `/chat`
 
-**Notes:**
-LifePilot is part of Mastewal's exploration of mobile product development and
-personal productivity software.
+The recorded local development ports include:
+- Frontend: `3000` (planned Next.js setup in the project notes)
+- FastAPI: `8000`
+- Ollama: `11434`
+- PostgreSQL: `5432`
 
----
+The project has included work on a knowledge base about Mastewal. The exact current implementation status, completed features, deployment status, and final architecture should be verified before being described as complete.
 
-## Mini Jarvis Vision System
+## 7. AI Codebase Analyst
 
-**Status:** Completed
+**Status:** Experiment / development project
 
-**What it is:**
-Mini Jarvis is a computer-vision experiment that combines a camera, visual
-recognition, hand tracking, face tracking, object detection, and voice interaction
-into a single interactive system.
+A project exploring AI-assisted codebase analysis.
 
-**What I built:**
-- Camera-based computer vision system
-- Hand tracking
-- Face detection/tracking
-- Object detection
-- On-screen visual HUD
-- Voice command listener
-- Jarvis-style voice interaction
-- Integration of multiple computer-vision components
+Recorded technical direction:
+- FastAPI backend
+- Repository analysis endpoint: `/repositories/analyze`
+- PostgreSQL with pgvector exploration
+- Gemini model integration exploration
+- Tree-sitter exploration for source-code parsing
+- LangGraph exploration for workflow orchestration
 
-**Tech used:**
-Python, OpenCV, MediaPipe, computer vision, voice recognition, AI-related libraries
+The project explores how AI can inspect software repositories and help users understand codebases. Do not claim all listed integrations are fully implemented.
 
-**Notes:**
-The project demonstrates Mastewal's interest in human-computer interaction and
-combining multiple AI capabilities into one application.
+## 8. Local PC Agent
 
----
+**Status:** Prototype / experiment
 
-## Restaurant POS System
+A Windows-based local assistant concept intended to interact with local computer resources.
 
-**Status:** In Progress — Active Development
+Recorded details:
+- Python implementation
+- Ollama local model integration
+- Qwen 2.5 3B experiment
+- File and folder listing
+- Folder creation
+- Local command and file actions designed with user confirmation
 
-**What it is:**
-A production-oriented restaurant point-of-sale system designed for hotel and
-restaurant environments.
+A Python compilation check for `jarvis.py` was reported as successful. This does not establish that every feature is complete or that the agent is production-ready.
 
-**What I built:**
-- POS architecture
-- Waiter interface
-- Cashier interface
-- Kitchen Display System (KDS) concepts
-- Admin functionality
-- Backend API
-- Database architecture
-- Authentication and role-based access
-- PostgreSQL development environment
-- Docker-based local infrastructure
-- Database migrations (001–014 completed)
+The project emphasizes confirmation before potentially sensitive local actions.
 
-**Tech used:**
-React, Node.js, Express.js, TypeScript, PostgreSQL, Docker, JWT, Zod
+## 9. Magnet — University Lost and Found Platform
 
-**Notes:**
-The project focuses on building practical business software with multiple user
-roles and operational workflows rather than a simple CRUD demonstration. It is
-under active development.
+**Status:** Planned / product planning
 
----
+Magnet is a university-oriented lost-and-found platform concept. It was discussed as a project with a product requirements document and a version-one development roadmap.
 
-## Ask Mastewal (Portfolio Chatbot)
+The intended problem area is helping people report, discover, and recover lost belongings in a university environment.
 
-**Status:** In Progress
+The exact final feature set, technology stack, deployment, and implementation status must be taken from the latest Magnet specification when available. Do not describe Magnet as launched or completed.
 
-**What it is:**
-An AI-powered portfolio assistant that answers visitors' questions about Mastewal
-using a retrieval-augmented generation (RAG) pipeline over a personal knowledge
-base.
+## 10. Zega-AI
 
-**What I built / am building:**
-- Personal knowledge base (Markdown)
-- Retrieval pipeline with embeddings and vector search
-- LLM integration for answering questions
-- Conversation handling
-- Portfolio-embedded chat interface
+**Status:** Planned hackathon / live-demo concept
 
-**Tech used:**
-Next.js, React, Tailwind CSS, Python, FastAPI, Ollama, LLMs, embeddings, PostgreSQL,
-pgvector
+Zega-AI is a tourism and safety-oriented PWA concept for the Arba Minch area.
 
-**Notes:**
-The project demonstrates Mastewal's RAG and LLM application engineering work in a
-practical, self-referential way: it uses the same AI application patterns he is
-learning to build products around.
+The planned experience includes:
+- Tourism itinerary planning
+- Map-based discovery for places such as Lake Chamo, Nech Sar National Park, Shecha, and Siqela
+- Bajaj and market fair-price information
+- Gamo and Amharic language assistance
+- Audio-related language support
+- An SOS safety feature
+- QR-accessible PWA demonstration
+
+The concept was intended for a hackathon exhibition and a live demonstration. These features must be described as planned unless implementation is independently confirmed.
+
+## 11. Campus Translator Bot
+
+**Status:** Planned / design and requirements work
+
+A Telegram translation bot concept for campus use.
+
+Recorded product decisions include:
+- Users can select languages.
+- Translation output can be presented with buttons.
+- A campus-oriented glossary, referred to as the Amizi glossary, was planned.
+- Group translation can use a `/tr` command with a private translation flow.
+- Payment receipt handling includes administrator approval, rejection, or a request to re-upload.
+- OCR for ordinary photos was excluded; payment receipts were the stated exception.
+- A persistent Translate button was to be removed.
+
+The exact implementation language, deployment, and completion status are not established here.
+
+## 12. ACU Christian Fellowship Counseling Bot
+
+**Status:** Planned / requirements documented
+
+A Telegram bot concept for confidential student counseling.
+
+The proposed experience includes:
+- Anonymous issue submission
+- Direct phone contact
+- In-person appointment requests
+- Prayer requests
+- Encouragement messages
+- Information about the counseling service
+
+The proposed workflow allows a student to send a message privately, forwards it to an administrator or counselor group, and allows a counselor's response to be relayed back to the student.
+
+Because the concept handles sensitive personal messages, privacy, access control, retention, consent, and safe counselor workflows are important design requirements. Do not claim the system is deployed or that confidentiality has been independently audited.
+
+## 13. Prayer Department Bot
+
+**Status:** Planned / development concept
+
+A Telegram bot concept for a campus Christian fellowship prayer department.
+
+Recorded features include:
+- Prayer request submission
+- Testimony submission
+- Optional anonymity
+- Follow-up or status handling
+- A proposed FastAPI and PostgreSQL backend
+
+The exact deployed status and final implementation are not documented.
 
 ---
 
-## AI / RAG Projects
+## Project portfolio summary
 
-**Status:** In Progress / Learning
+| Project | Main area | Recorded status |
+|---|---|---|
+| Two e-commerce websites | Web development | Built |
+| E-commerce application | Application development | Built |
+| Hotel productivity app | React Native | Built |
+| Landing pages and admin interfaces | Frontend development | Built |
+| Mini Jarvis Vision System | Computer vision | Experiment |
+| My Chatbot | Local LLM application | In progress |
+| AI Codebase Analyst | AI developer tools | Experiment / development |
+| Local PC Agent | Local AI automation | Prototype |
+| Magnet | University lost and found | Planned |
+| Zega-AI | Tourism and safety PWA | Planned concept |
+| Campus Translator Bot | Telegram / translation | Planned |
+| ACU Counseling Bot | Telegram / counseling | Planned |
+| Prayer Department Bot | Telegram / community support | Planned |
 
-**What it is:**
-Mastewal is developing AI application projects around LLMs, embeddings, retrieval,
-and RAG.
+## Project documentation rule
 
-**What I am building and learning:**
-- Knowledge-based AI applications
-- Embedding pipelines
-- Semantic retrieval
-- Vector search
-- RAG architectures
-- LLM-powered application interfaces
-- Local AI development using Ollama
+When a project is updated, add:
+- Problem being solved
+- Intended users
+- Current status
+- Technology stack actually used
+- Implemented features
+- Features still planned
+- Repository or demo link, if public
+- Screenshots or demonstration details
+- Known limitations
 
-**Tech used:**
-Python, FastAPI, LLMs, Ollama, embeddings, PostgreSQL, pgvector
-
-**Notes:**
-This is an active area of development. Mastewal's focus is on applying existing AI
-models to useful software products rather than training foundation models from
-scratch.
-
----
-
-## General Web Projects
-
-**Status:** Completed
-
-**What it is:**
-Mastewal has also built many smaller websites, landing pages, dashboards,
-administrative panels, and business-oriented web applications. This is a collection
-of finished projects with varying scopes rather than one specific product.
-
-**What I built:**
-- Business websites
-- Landing pages
-- Admin dashboards
-- CRUD applications
-- REST APIs
-- Authentication systems
-- Responsive interfaces
-- Database-backed applications
-- Full-stack applications
-
-**Tech used:**
-JavaScript, React, Next.js, Node.js, Express.js, MongoDB, PostgreSQL, Tailwind CSS
-
-**Notes:**
-These projects represent the broader hands-on experience behind Mastewal's
-full-stack development skills.
+Never infer a project's completion from the existence of a folder, plan, README, or prototype.

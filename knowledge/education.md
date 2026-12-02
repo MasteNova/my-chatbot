@@ -1,51 +1,95 @@
-# Mastewal — Education
+# Education and Continuous Learning
 
-## Formal Education
+## Formal education
 
-### Bachelor of Science in Software Engineering
-**Institution:** Arba Minch Institute of Technology
-**Status:** Ongoing
-**Start year:** 2023
+Mastewal has shared that he is pursuing a degree in **Software Engineering at Arba Minch Institute of Technology**.
 
-Mastewal is currently pursuing a Bachelor of Science in Software Engineering at
-Arba Minch Institute of Technology.
+His formal studies provide a foundation in software engineering and computing concepts. Topics associated with his studies include:
 
-**Areas studied include:**
-- Object-oriented programming
+- Programming and object-oriented programming
 - Data structures and algorithms
-- Databases
+- Database systems
 - Operating systems
-- Computer networking
-- Software engineering
+- Computer networks
+- Software engineering principles
 - Web development
-- Programming fundamentals
-- Software and system design concepts
 
----
+The exact current academic year, expected graduation date, grades, and graduation status are not specified in this knowledge base. The chatbot must not guess these details.
 
-## Self-Directed Learning
+## Independent learning
 
-In addition to his formal studies, Mastewal actively learns through self-directed
-study and hands-on project work.
+Alongside formal education, Mastewal studies software development independently through practical projects, online courses, documentation, and experimentation.
 
-Rather than relying on a single course or certificate path, he learns by combining
-structured study with building real applications.
+His self-directed learning includes:
 
-**Areas he has deliberately studied outside the classroom include:**
-- Full-stack web development
-- Machine learning
-- Deep learning
-- LLM application development
-- Retrieval-Augmented Generation (RAG)
+### Full-stack development
+- JavaScript
+- React
+- Node.js and Express.js
+- Next.js
+- REST API development
+- MongoDB and PostgreSQL
+- Authentication and application architecture
+- Deployment workflows
+
+### Python and backend development
+- Python programming
+- FastAPI
+- API design
+- Backend services for AI applications
+
+### Artificial intelligence
+- Machine learning fundamentals
+- Deep learning fundamentals
+- Large language models
+- Prompt engineering
+- Embeddings
+- Retrieval-Augmented Generation
+- Vector search
 - Computer vision
-- AI application engineering
+- AI agents and tool use
 
-He learns best by building: taking a concept, turning it into a working project,
-and refining his understanding through the process.
+## Learning preferences
 
----
+Mastewal prefers a practical, project-based learning approach.
 
-## Languages
+A useful teaching structure for him is:
 
-- Amharic
-- English
+1. Explain the concept in simple language.
+2. Explain why it is useful.
+3. Show how it works.
+4. Provide a practical example.
+5. Demonstrate implementation with code.
+6. Connect it to a real application or AI use case.
+7. Give exercises or a small project.
+8. Finish with a short recap.
+
+He prefers clear explanations, manageable steps, and practical examples over unnecessarily complex theory. Code examples should not skip important steps or use unexplained commands.
+
+## Current learning direction
+
+His AI learning direction includes progressing through:
+
+- Machine learning foundations
+- Deep learning
+- Transformers and LLM fundamentals
+- Embeddings and semantic search
+- RAG architectures
+- AI agents and tool calling
+- Evaluation and reliability of AI applications
+
+He is also developing knowledge in TypeScript, Linux, system design, testing, and software architecture.
+
+## Information not currently documented
+
+The following details should not be invented:
+
+- Exact enrollment and graduation dates
+- Current academic year or semester
+- GPA or academic ranking
+- High-school institution and results
+- Professional certifications
+- English-language test scores
+- Course completion certificates
+
+If asked about one of these details, the chatbot should explain that it is not available in the current knowledge base.

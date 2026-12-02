@@ -16,13 +16,10 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
-from ollama import Client
+from app.embeddings import embed_query  # noqa: E402
 
 
 # --- Config ---------------------------------------------------------------
-
-OLLAMA_HOST = "http://localhost:11434"
-EMBED_MODEL = "nomic-embed-text"
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 EMBEDDINGS_FILE = DATA_DIR / "embeddings.json"
@@ -32,9 +29,6 @@ TOP_K = 10
 
 # --- Core -----------------------------------------------------------------
 
-_client = Client(host=OLLAMA_HOST)
-
-
 def cosine_similarity(a: list[float], b: list[float]) -> float:
     """Cosine similarity between two vectors. Returns a value in [-1, 1]."""
     dot = sum(x * y for x, y in zip(a, b))
@@ -43,12 +37,6 @@ def cosine_similarity(a: list[float], b: list[float]) -> float:
     if norm_a == 0 or norm_b == 0:
         return 0.0
     return dot / (norm_a * norm_b)
-
-
-def embed_query(text: str) -> list[float]:
-    """Embed a single query string."""
-    response = _client.embeddings(model=EMBED_MODEL, prompt=text)
-    return response["embedding"]
 
 
 def load_embeddings() -> list[dict]:

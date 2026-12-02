@@ -1,3 +1,13 @@
+"""
+FastAPI entrypoint for the Ask Mastewal RAG chatbot API.
+
+Endpoints:
+  - GET  /health       Liveness check for hosting platforms (e.g. Render)
+  - POST /chat         Standard request/response chat endpoint
+  - POST /chat/stream  Server-Sent Events (SSE) endpoint that streams tokens
+                       in real time as the LLM generates them
+"""
+
 import json
 import logging
 import os
@@ -42,6 +52,11 @@ _rate_buckets: dict[str, deque[float]] = defaultdict(deque)
 
 
 def _check_rate_limit(req: Request) -> None:
+    """
+    Sliding-window rate limiter keyed by client IP.
+    Drops timestamps older than RATE_LIMIT_WINDOW and rejects with HTTP 429
+    if the remaining request count reaches RATE_LIMIT_REQUESTS.
+    """
     forwarded = req.headers.get("x-forwarded-for")
     client_ip = (
         forwarded.split(",")[0].strip()

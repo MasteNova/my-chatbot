@@ -42,7 +42,14 @@ def retrieve(
     top_k: int = TOP_K,
     min_similarity: float = MIN_SIMILARITY,
 ) -> list[RetrievedChunk]:
-    """Return the top_k most relevant chunks above min_similarity."""
+    """
+    Semantic search over the `chunks` table:
+      1. Convert the user's question into a 768-dim vector via `embed_query`.
+      2. Ask pgvector to rank rows by cosine distance (`<=>`), where
+         `1 - cosine_distance` gives cosine similarity in [-1, 1].
+      3. Filter out chunks below `min_similarity` so off-topic queries don't
+         inject unrelated context into the LLM prompt.
+    """
     query_vec = embed_query(question)
 
     conn = get_connection()

@@ -95,6 +95,10 @@ def _embed_ollama(text: str) -> list[float]:
 
 
 # --- Public API -----------------------------------------------------------
+# Note on asymmetric retrieval:
+# Modern embedding models (Jina v3, Gemini) embed documents ("passage") and
+# search queries ("query") into slightly different subspaces so short questions
+# match longer informational paragraphs more accurately.
 
 def embed_text(text: str) -> list[float]:
     """Embed a document chunk (indexing side)."""
