@@ -75,7 +75,7 @@ def _check_rate_limit(req: Request) -> None:
     bucket.append(now)
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 def health() -> dict[str, str]:
     return {"status": "ok"}
 
