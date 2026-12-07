@@ -94,6 +94,43 @@ def build_context(chunks: list[RetrievedChunk]) -> str:
     for i, chunk in enumerate(chunks, start=1):
         parts.append(f"[{i}] {chunk.label()}\n{chunk.text.strip()}")
     return "\n\n---\n\n".join(parts)
+
+
+def retrieve_sources(sources: list[str]) -> list[RetrievedChunk]:
+    """Retrieve every chunk from selected knowledge-base files."""
+    if not sources:
+        return []
+
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                """
+                SELECT
+                    source,
+                    heading,
+                    subheading,
+                    text
+                FROM chunks
+                WHERE source = ANY(%s)
+                ORDER BY source, id
+                """,
+                (sources,),
+            )
+            rows = cur.fetchall()
+    finally:
+        conn.close()
+
+    return [
+        RetrievedChunk(
+            source=row[0],
+            heading=row[1],
+            subheading=row[2],
+            text=row[3],
+            similarity=1.0,
+        )
+        for row in rows
+    ]
     
 # --- CLI ------------------------------------------------------------------
 

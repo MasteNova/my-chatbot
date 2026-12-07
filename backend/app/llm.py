@@ -16,7 +16,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from app.retrieval import build_context, retrieve
+from app.retrieval import build_context, retrieve, retrieve_sources
 from app.schemas import ChatMessage
 
 # Load backend/.env
@@ -34,7 +34,7 @@ OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
 
 MAX_HISTORY = 10
-MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "700"))
+MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "1800"))
 
 
 # --- System prompt --------------------------------------------------------
@@ -54,6 +54,10 @@ SYSTEM_PROMPT = """You are "Ask Mastewal", a friendly and helpful AI assistant f
    - Answer **strictly** using the information in the CONTEXT section of the user's message.
    - Never invent facts, projects, technologies, employers, clients, dates, contact details, or achievements about Mastewal.
    - If the CONTEXT does not contain the requested fact about Mastewal, say clearly that you don't have that information about Mastewal.
+   - When asked to list "all", "every", or "complete" skills or projects, give a comprehensive, well-organized answer rather than a short summary.
+   - For skill lists, use the strongest supported evidence: group skills by the documented proficiency level and explain each skill's practical use, tools, or current limitations.
+   - For project lists, list the projects with their documented status and a concise description of the area, technology, implemented scope, and known limitations. Clearly distinguish built projects from experiments, prototypes, in-progress work, and planned concepts.
+   - Prioritize Full-Stack and AI skills when summarizing: make that strength prominent, while preserving documented proficiency levels and project statuses.
 
 ## Formatting rules
 
@@ -167,6 +171,26 @@ def _build_retrieval_query(message: str, history: list[ChatMessage]) -> str:
     return message
 
 
+def _inventory_sources(message: str) -> list[str]:
+    """Return full knowledge sources for broad skills/projects requests."""
+    text = message.lower()
+    wants_skills = any(
+        term in text
+        for term in ("skill", "skills", "technology", "technologies", "tech stack")
+    )
+    wants_projects = any(
+        term in text
+        for term in ("project", "projects", "portfolio", "what has he built")
+    )
+
+    sources: list[str] = []
+    if wants_skills:
+        sources.append("skills.md")
+    if wants_projects:
+        sources.append("projects.md")
+    return sources
+
+
 def _build_messages(
     message: str, history: list[ChatMessage] | None = None
 ) -> list[dict[str, str]]:
@@ -180,7 +204,12 @@ def _build_messages(
     trimmed_history = (history or [])[-MAX_HISTORY:]
     retrieval_query = _build_retrieval_query(message, trimmed_history)
 
-    chunks = retrieve(retrieval_query)
+    inventory_sources = _inventory_sources(message)
+    chunks = (
+        retrieve_sources(inventory_sources)
+        if inventory_sources
+        else retrieve(retrieval_query)
+    )
     context = build_context(chunks)
 
     user_prompt = f"""CONTEXT (Mastewal's knowledge base):
