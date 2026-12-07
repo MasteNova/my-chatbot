@@ -84,7 +84,7 @@ my-chatbot/
 ## Features
 
 - **Real-time SSE Streaming:** Tokens stream word-by-word from FastAPI (`/chat/stream`) to the UI.
-- **Stop Generation & Timeouts:** Cancel an in-flight response anytime via the **STOP** button (`AbortController`), with a 45s request timeout.
+- **Stop Generation & Timeouts:** Cancel an in-flight response anytime via the **STOP** button (`AbortController`). The browser allows up to 150 seconds without stream data, then reports a timeout separately from a manual stop. The backend logs time-to-first-token and total stream duration.
 - **Conversation Memory & Persistence:** Sends the last 10 turns to the LLM for context and persists chat history in `localStorage` (`⌘K` / `Ctrl+K` or **New Chat** to reset).
 - **Grounded RAG Retrieval:** Filters `pgvector` matches by a minimum similarity threshold (`0.25`) and expands short follow-up questions with the prior user turn.
 - **Multi-Provider Support:** Switch between **Groq** / **Ollama** for LLMs and **Jina** / **Gemini** / **Ollama** for embeddings via environment variables.

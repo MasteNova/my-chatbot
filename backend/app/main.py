@@ -101,12 +101,29 @@ def chat_stream(request: ChatRequest, req: Request) -> StreamingResponse:
     _check_rate_limit(req)
 
     def event_generator():
+        started_at = time.perf_counter()
+        first_token = True
         try:
+            yield ": connected\n\n"
             for token in stream_llm(request.message, request.history):
+                if first_token:
+                    first_token = False
+                    logger.info(
+                        "Chat stream produced its first token after %.2fs",
+                        time.perf_counter() - started_at,
+                    )
                 yield f"data: {json.dumps({'token': token})}\n\n"
             yield f"data: {json.dumps({'done': True})}\n\n"
+            logger.info(
+                "Chat stream completed in %.2fs",
+                time.perf_counter() - started_at,
+            )
         except Exception as exc:
-            logger.exception("Streaming chat failed: %s", exc)
+            logger.exception(
+                "Streaming chat failed after %.2fs: %s",
+                time.perf_counter() - started_at,
+                exc,
+            )
             yield f"data: {json.dumps({'error': 'Failed to generate response.'})}\n\n"
 
     return StreamingResponse(

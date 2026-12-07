@@ -10,7 +10,9 @@ Selected via the LLM_PROVIDER environment variable.
 
 from __future__ import annotations
 
+import logging
 import os
+import time
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -18,6 +20,8 @@ from dotenv import load_dotenv
 
 from app.retrieval import build_context, retrieve, retrieve_sources
 from app.schemas import ChatMessage
+
+logger = logging.getLogger(__name__)
 
 # Load backend/.env
 load_dotenv(Path(__file__).resolve().parent.parent / ".env")
@@ -32,6 +36,7 @@ GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
 
 OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
 OLLAMA_MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b")
+LLM_TIMEOUT_SECONDS = int(os.getenv("LLM_TIMEOUT_SECONDS", "180"))
 
 MAX_HISTORY = 10
 MAX_OUTPUT_TOKENS = int(os.getenv("MAX_OUTPUT_TOKENS", "1800"))
@@ -88,7 +93,9 @@ def _get_groq_client():
             raise RuntimeError("GROQ_API_KEY is not configured.")
         from groq import Groq
 
-        _groq_client = Groq(api_key=GROQ_API_KEY, timeout=30.0)
+        _groq_client = Groq(
+            api_key=GROQ_API_KEY, timeout=float(LLM_TIMEOUT_SECONDS)
+        )
     return _groq_client
 
 
@@ -97,7 +104,7 @@ def _get_ollama_client():
     if _ollama_client is None:
         from ollama import Client
 
-        _ollama_client = Client(host=OLLAMA_HOST)
+        _ollama_client = Client(host=OLLAMA_HOST, timeout=LLM_TIMEOUT_SECONDS)
     return _ollama_client
 
 
@@ -204,11 +211,17 @@ def _build_messages(
     trimmed_history = (history or [])[-MAX_HISTORY:]
     retrieval_query = _build_retrieval_query(message, trimmed_history)
 
+    retrieval_started_at = time.perf_counter()
     inventory_sources = _inventory_sources(message)
     chunks = (
         retrieve_sources(inventory_sources)
         if inventory_sources
         else retrieve(retrieval_query)
+    )
+    logger.info(
+        "Chat context retrieval completed in %.2fs (%d chunks)",
+        time.perf_counter() - retrieval_started_at,
+        len(chunks),
     )
     context = build_context(chunks)
 

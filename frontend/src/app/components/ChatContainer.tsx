@@ -8,7 +8,7 @@ import ChatInput from "./ChatInput";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 const STORAGE_KEY = "ask_mastewal_history_v1";
-const REQUEST_TIMEOUT_MS = 45_000;
+const REQUEST_TIMEOUT_MS = 150_000;
 
 const INITIAL_MESSAGES: Message[] = [
   {
@@ -118,10 +118,20 @@ export default function ChatContainer() {
 
     const controller = new AbortController();
     abortRef.current = controller;
-    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    let timedOut = false;
+    let timeoutId: ReturnType<typeof setTimeout> | null = null;
+    const resetTimeout = () => {
+      if (timeoutId !== null) clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        timedOut = true;
+        controller.abort();
+      }, REQUEST_TIMEOUT_MS);
+    };
+    resetTimeout();
     const startTime = performance.now();
 
     let appendedAssistant = false;
+    let receivedDone = false;
 
     try {
       const res = await fetch(`${API_URL}/chat/stream`, {
@@ -179,6 +189,10 @@ export default function ChatContainer() {
             throw new Error(payload.error);
           }
 
+          if (payload.done) {
+            receivedDone = true;
+          }
+
           if (payload.token) {
             if (!appendedAssistant) {
               appendedAssistant = true;
@@ -202,12 +216,36 @@ export default function ChatContainer() {
             }
           }
         }
+
+        resetTimeout();
+      }
+
+      if (!receivedDone) {
+        throw new Error(
+          "The connection closed before the response finished. Please try again.",
+        );
       }
 
       setLatency(Math.round(performance.now() - startTime));
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
-        if (!appendedAssistant) {
+        if (timedOut) {
+          const notice = appendedAssistant
+            ? "\n\n_Generation timed out; this response may be incomplete._"
+            : "_The assistant is taking longer than expected. Please try again._";
+          setMessages((prev) => {
+            const updated = [...prev];
+            const last = updated[updated.length - 1];
+            if (appendedAssistant && last?.role === "assistant") {
+              updated[updated.length - 1] = {
+                ...last,
+                content: last.content + notice,
+              };
+              return updated;
+            }
+            return [...updated, { role: "assistant", content: notice }];
+          });
+        } else if (!appendedAssistant) {
           setMessages((prev) => [
             ...prev,
             { role: "assistant", content: "_Generation stopped._" },
@@ -224,7 +262,7 @@ export default function ChatContainer() {
         ]);
       }
     } finally {
-      clearTimeout(timeoutId);
+      if (timeoutId !== null) clearTimeout(timeoutId);
       abortRef.current = null;
       setIsWaitingFirstToken(false);
       setIsGenerating(false);
